@@ -1,6 +1,6 @@
 Name:           libgweather
 Version:        3.8.2
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        A library for weather information
 
 Group:          System Environment/Libraries
@@ -27,6 +27,10 @@ Requires: gnome-icon-theme
 # [libgweather] Translations incomplete
 Patch0: complete-l10n.patch
 
+# https://bugzilla.redhat.com/show_bug.cgi?id=1139747
+# yr.no API changes
+Patch1: yr.no-update-to-version-1.9-of-the-online-API.patch
+
 %description
 libgweather is a library to access weather information from online
 services for numerous locations.
@@ -48,6 +52,7 @@ developing applications that use %{name}.
 %prep
 %setup -q
 %patch0 -p2 -b .complete-l10n
+%patch1 -p1 -b .yr.no-update-to-version-1.9-of-the-online-API
 
 %build
 %configure --disable-static --disable-gtk-doc
@@ -98,6 +103,9 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 
 
 %changelog
+* Thu Sep 11 2014 Zeeshan Ali <zeenix@redhat.com> - 3.8.2-5
+- yr.no API changes (related: #1139747).
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.8.2-4
 - Mass rebuild 2014-01-24
 
