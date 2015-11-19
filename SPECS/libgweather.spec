@@ -1,15 +1,17 @@
 Name:           libgweather
-Version:        3.8.2
-Release:        5%{?dist}
+Version:        3.14.1
+Release:        1%{?dist}
 Summary:        A library for weather information
 
 Group:          System Environment/Libraries
 License:        GPLv2+
 URL:            http://www.gnome.org
 #VCS: git:git://git.gnome.org/libgweather
-Source0:        http://download.gnome.org/sources/libgweather/3.8/%{name}-%{version}.tar.xz
+Source0:        http://download.gnome.org/sources/libgweather/3.14/%{name}-%{version}.tar.xz
 
 BuildRequires:  dbus-devel
+BuildRequires:  geocode-glib-devel
+BuildRequires:  glade-devel
 BuildRequires:  gtk3-devel >= 2.90.0
 BuildRequires:  gtk-doc
 BuildRequires:  libsoup-devel >= 2.4
@@ -19,17 +21,8 @@ BuildRequires:  intltool
 BuildRequires:  autoconf automake libtool
 BuildRequires:  gobject-introspection-devel >= 0.10
 BuildRequires:  gnome-common
-
-# for directories
-Requires: gnome-icon-theme
-
-# https://bugzilla.gnome.org/show_bug.cgi?id=1030365
-# [libgweather] Translations incomplete
-Patch0: complete-l10n.patch
-
-# https://bugzilla.redhat.com/show_bug.cgi?id=1139747
-# yr.no API changes
-Patch1: yr.no-update-to-version-1.9-of-the-online-API.patch
+BuildRequires:  vala-devel
+BuildRequires:  vala-tools
 
 %description
 libgweather is a library to access weather information from online
@@ -39,10 +32,7 @@ services for numerous locations.
 %package        devel
 Summary:        Development files for %{name}
 Group:          Development/Libraries
-# libgweather used to be part of gnome-applets, and
-# gnome-applets-devel only had the libgweather-devel parts in it
-Obsoletes:	gnome-applets-devel < 1:2.21.4-1
-Requires:       %{name} = %{version}-%{release}
+Requires:       %{name}%{_isa} = %{version}-%{release}
 
 %description    devel
 The %{name}-devel package contains libraries and header files for
@@ -51,8 +41,6 @@ developing applications that use %{name}.
 
 %prep
 %setup -q
-%patch0 -p2 -b .complete-l10n
-%patch1 -p1 -b .yr.no-update-to-version-1.9-of-the-online-API
 
 %build
 %configure --disable-static --disable-gtk-doc
@@ -66,18 +54,14 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 
 %post
 /sbin/ldconfig
-touch --no-create %{_datadir}/icons/gnome &>/dev/null || :
 
 %postun
 /sbin/ldconfig
 if [ $1 -eq 0 ]; then
-  touch --no-create %{_datadir}/icons/gnome &>/dev/null
-  gtk-update-icon-cache %{_datadir}/icons/gnome &>/dev/null || :
   glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 fi
 
 %posttrans
-gtk-update-icon-cache -q %{_datadir}/icons/gnome &>/dev/null || :
 glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 
 %files -f %{name}.lang
@@ -86,9 +70,7 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %{_libdir}/girepository-1.0/GWeather-3.0.typelib
 %dir %{_datadir}/libgweather
 %{_datadir}/libgweather/Locations.xml
-%{_datadir}/libgweather/Locations.*.xml
 %{_datadir}/libgweather/locations.dtd
-%{_datadir}/icons/gnome/*/status/*
 %{_datadir}/glib-2.0/schemas/org.gnome.GWeather.enums.xml
 %{_datadir}/glib-2.0/schemas/org.gnome.GWeather.gschema.xml
 
@@ -97,12 +79,22 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %{_libdir}/libgweather-3.so
 %{_libdir}/pkgconfig/gweather-3.0.pc
 %{_datadir}/gir-1.0/GWeather-3.0.gir
+%dir %{_datadir}/glade/
+%dir %{_datadir}/glade/catalogs/
+%{_datadir}/glade/catalogs/libgweather.xml
 %dir %{_datadir}/gtk-doc
 %dir %{_datadir}/gtk-doc/html
 %{_datadir}/gtk-doc/html/libgweather-3.0
+%dir %{_datadir}/vala/
+%dir %{_datadir}/vala/vapi/
+%{_datadir}/vala/vapi/gweather-3.0.vapi
 
 
 %changelog
+* Mon Oct 13 2014 Kalev Lember <kalevlember@gmail.com> - 3.14.1-1
+- Update to 3.14.1
+- Resolves: #1174505
+
 * Thu Sep 11 2014 Zeeshan Ali <zeenix@redhat.com> - 3.8.2-5
 - yr.no API changes (related: #1139747).
 
