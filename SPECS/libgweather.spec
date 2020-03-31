@@ -1,6 +1,6 @@
 Name:           libgweather
 Version:        3.28.2
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        A library for weather information
 
 License:        GPLv2+
@@ -9,6 +9,8 @@ Source0:        https://download.gnome.org/sources/libgweather/3.28/%{name}-%{ve
 # Downstream RHEL 7 patches
 Patch0:         libgweather-fix-includes.patch
 Patch1:         libgweather-python3.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1623538
+Patch2:         libgweather-3.28.2-fix-multilib.patch
 
 BuildRequires:  gettext
 BuildRequires:  gtk-doc
@@ -85,6 +87,9 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %{_datadir}/vala/vapi/gweather-3.0.vapi
 
 %changelog
+* Mon Jul 29 2019 David King <dking@redhat.com> - 3.28.2-3
+- Fix multilib conflict in subpackage (#1623538)
+
 * Thu Aug 09 2018 Debarshi Ray <rishi@fedoraproject.org> - 3.28.2-2
 - Fix dangling symbolic link to README.md
 - Resolves: #1569295
