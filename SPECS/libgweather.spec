@@ -1,6 +1,6 @@
 Name:           libgweather
 Version:        3.28.2
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A library for weather information
 
 License:        GPLv2+
@@ -11,6 +11,15 @@ Patch0:         libgweather-fix-includes.patch
 Patch1:         libgweather-python3.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1623538
 Patch2:         libgweather-3.28.2-fix-multilib.patch
+
+# https://gitlab.gnome.org/GNOME/libgweather/-/issues/82
+Patch3:         0001-GWeatherWeather-Always-set-a-user-agent-when-doing-q.patch
+Patch4:         0002-yrno-Link-to-met.no-using-HTTPS.patch
+Patch5:         0003-metno-Use-compat-2.0-API.patch
+Patch6:         0004-metno-Use-GNOME-specific-subdomain.patch
+Patch7:         0005-metno-Use-as-arguments-separator-in-query.patch
+Patch8:         0006-metno-Use-alphabetical-2.0-symbol-codes.patch
+Patch9:         0007-weather-add-app-ID-to-HTTP-user-agent.patch
 
 BuildRequires:  gettext
 BuildRequires:  gtk-doc
@@ -87,6 +96,10 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %{_datadir}/vala/vapi/gweather-3.0.vapi
 
 %changelog
+* Tue Mar 23 2021 Michael Catanzaro <mcatanzaro@redhat.com> - 3.28.2-4
+- Fix no weather data available
+- Resolves: #1938275
+
 * Mon Jul 29 2019 David King <dking@redhat.com> - 3.28.2-3
 - Fix multilib conflict in subpackage (#1623538)
 
