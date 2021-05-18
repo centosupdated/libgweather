@@ -1,11 +1,13 @@
 Name:           libgweather
 Version:        3.28.2
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        A library for weather information
 
 License:        GPLv2+
 URL:            https://wiki.gnome.org/Projects/LibGWeather
 Source0:        https://download.gnome.org/sources/libgweather/3.28/%{name}-%{version}.tar.xz
+# https://bugzilla.redhat.com/show_bug.cgi?id=1853151
+Patch0:         libgweather-3.28.2-fix-enum-types-multilib.patch
 
 BuildRequires:  gettext
 BuildRequires:  gtk-doc
@@ -70,6 +72,9 @@ developing applications that use %{name}.
 %{_datadir}/vala/vapi/gweather-3.0.vapi
 
 %changelog
+* Wed Oct 07 2020 David King <dking@redhat.com> - 3.28.2-3
+- Fix multilib conflict in enum header (#1853151)
+
 * Thu Aug 09 2018 Debarshi Ray <rishi@fedoraproject.org> - 3.28.2-2
 - Fix dangling symbolic link to README.md
 Resolves: #1614386
