@@ -1,6 +1,6 @@
 Name:           libgweather
 Version:        3.28.2
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A library for weather information
 
 License:        GPLv2+
@@ -8,6 +8,15 @@ URL:            https://wiki.gnome.org/Projects/LibGWeather
 Source0:        https://download.gnome.org/sources/libgweather/3.28/%{name}-%{version}.tar.xz
 # https://bugzilla.redhat.com/show_bug.cgi?id=1853151
 Patch0:         libgweather-3.28.2-fix-enum-types-multilib.patch
+
+# https://gitlab.gnome.org/GNOME/libgweather/-/issues/82
+Patch1:         0001-GWeatherWeather-Always-set-a-user-agent-when-doing-q.patch
+Patch2:         0002-yrno-Link-to-met.no-using-HTTPS.patch
+Patch3:         0003-metno-Use-compat-2.0-API.patch
+Patch4:         0004-metno-Use-GNOME-specific-subdomain.patch
+Patch5:         0005-metno-Use-as-arguments-separator-in-query.patch
+Patch6:         0006-metno-Use-alphabetical-2.0-symbol-codes.patch
+Patch7:         0007-weather-add-app-ID-to-HTTP-user-agent.patch
 
 BuildRequires:  gettext
 BuildRequires:  gtk-doc
@@ -72,6 +81,9 @@ developing applications that use %{name}.
 %{_datadir}/vala/vapi/gweather-3.0.vapi
 
 %changelog
+* Tue Apr 27 2021 David King <dking@redhat.com> - 3.28.2-4
+- Fix no weather data available (#1942202)
+
 * Wed Oct 07 2020 David King <dking@redhat.com> - 3.28.2-3
 - Fix multilib conflict in enum header (#1853151)
 
